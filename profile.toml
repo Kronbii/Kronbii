@@ -174,7 +174,7 @@ loc_del   = "7,811,057"
 headline = "I build for society"
 subline = "Robotics · embedded systems · computer vision"
 
-sections = ["Where I work", "What I build", "What I build with", "Lately", "Open source", "Contributions"]
+sections = ["Where I work", "What I build", "What I build with", "Open source", "Contributions"]
 
 # The first link is drawn filled, as the main one.
 links = [
@@ -187,19 +187,6 @@ links = [
   { label = "Substack",       href = "https://substack.com/@kronbii" },
   { label = "Email",          href = "mailto:ramykronby@gmail.com" },
 ]
-
-# The Lately prism (prism.py): commits over the last `prism_days`, to these
-# repositories only. Leave prism_include out to draw every public repository
-# except those in prism_exclude.
-prism_days = 90
-prism_include = [
-  "Kronbii/rotor-fault-recovery", "Kronbii/road-speed-audit",
-  "Kronbii/star-tracker", "Kronbii/360-spherical-stitching", "Kronbii/universal-imu-control-dashboard",
-  "Kronbii/fine-crack-tracing", "Kronbii/thermal-super-resolution", "Kronbii/smart-interactive-desk",
-  "Kronbii/PID-light-tracker", "Kronbii/easyPID", "Kronbii/autonomous-race-car",
-  "Kronbii/CNN-Emotion-Detection", "Kronbii/ROS2-beginner-guide", "betaflight/betaflight",
-]
-prism_exclude = ["Kronbii/Kronbii"]
 
 # Where I work (parts.py): one card per employer, each linking to its site.
 # `about` is how the organization describes itself on its own website.

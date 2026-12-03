@@ -51,11 +51,6 @@ jobs:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN || github.token }}
           USER_NAME: Kronbii
         run: python flight.py
-      - name: Redraw the commit prism
-        env:
-          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN || github.token }}
-          USER_NAME: Kronbii
-        run: python prism.py
       - name: Redraw the open-source cards
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN || github.token }}

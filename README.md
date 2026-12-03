@@ -57,12 +57,6 @@
 
 <br/>
 
-<picture><source media="(max-width: 640px)" srcset="assets/blank.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/parts/section-lately-dark.svg"><img alt="Lately" src="assets/parts/section-lately-light.svg"></picture><picture><source media="(min-width: 641px)" srcset="assets/blank.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/parts/section-lately-phone-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/parts/section-lately-phone-light.svg"><img alt="" src="assets/blank.svg"></picture>
-
-<picture><source media="(max-width: 640px)" srcset="assets/blank.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/prism-dark.svg"><img alt="My last 90 days of commits to my robotics, embedded and vision repositories, drawn as a beam of light that a prism splits into one band per repository." src="assets/prism-light.svg"></picture><picture><source media="(min-width: 641px)" srcset="assets/blank.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/prism-phone-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/prism-phone-light.svg"><img alt="" src="assets/blank.svg"></picture>
-
-<br/>
-
 <picture><source media="(max-width: 640px)" srcset="assets/blank.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/parts/section-open-source-dark.svg"><img alt="Open source" src="assets/parts/section-open-source-light.svg"></picture><picture><source media="(min-width: 641px)" srcset="assets/blank.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/parts/section-open-source-phone-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/parts/section-open-source-phone-light.svg"><img alt="" src="assets/blank.svg"></picture>
 
 <p align="center">
