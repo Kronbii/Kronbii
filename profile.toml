@@ -188,8 +188,10 @@ links = [
   { label = "Email",          href = "mailto:ramykronby@gmail.com" },
 ]
 
-# Where I work (parts.py): one card per employer, each linking to its site.
-# `about` is how the organization describes itself on its own website.
+# Where I work (parts.py): one row per place, each linking to its site.
+# `line` is what the README shows under it: what the place is and what I do
+# there, in two lines. `about` is how the organization describes itself on its
+# own website, for the fuller cards (work_card_svg), kept for later.
 [[readme.work]]
 org = "Oreyeon"
 full = "Airside intelligence · Coimbra, Portugal"
@@ -197,6 +199,7 @@ role = "Embedded Systems, Robotics and Vision Engineer"
 href = "https://oreyeon.com"
 site = "oreyeon.com"
 about = "An airside intelligence company. Its Runway Surface Monitoring System detects, geolocates and reports foreign object debris and pavement damage on airport runways in real time."
+line = "Real-time vision for airport runway safety. I work on embedded perception for its Runway Surface Monitoring System, on NVIDIA Jetson."
 
 [[readme.work]]
 org = "CNRS-L"
@@ -205,6 +208,55 @@ role = "Research Assistant and Development Engineer"
 href = "https://cnrs.edu.lb"
 site = "cnrs.edu.lb"
 about = "Lebanon's principal public institution for scientific research, founded in 1962 and working under the authority of the President of the Council of Ministers. It runs the National Centers for Geophysics, Marine Sciences, Remote Sensing, and Natural Hazards and Early Warning, and the Lebanese Atomic Energy Commission, and is Lebanon's contact point for EU research programmes, with partners including the European Commission, ESA and NASA."
+line = "Lebanon's national council for scientific research, the public body behind its national research centers. I work on its data analysis, embedded, vision and surveying projects."
+
+[[readme.work]]
+org = "Chronos"
+full = "Technology and engineering laboratory · Lebanon"
+role = "Engineer"
+href = "https://chronosleb.com"
+site = "chronosleb.com"
+about = "A technology and engineering laboratory in Lebanon. It builds technical expertise and develops products that can be manufactured in Lebanon. Develop skills. Build products. Create what stays."
+line = "A technology and engineering laboratory in Lebanon. We incubate startups and work beside their founders as engineers, growing their ideas into working products."
+
+# What I build (cards.py): one still photo card per project, two to a row on
+# desktop, one on phones, each linking to the project's page.
+#   kicker  the discipline, small above the title
+#   photo   a picture from ramikronbi.com, as a path under its public/images
+#           (read from ~/repos/portfolio-website, else downloaded from the site)
+#   focus   which part of the photo to keep: across, down, from 0 to 1
+#   line    the project's line, short enough for three lines on the card
+[[readme.build]]
+kicker = "Robotics"
+title = "Landmine detection and extraction robot"
+href = "https://ramikronbi.com/projects/landmine-detection-extraction-robot"
+photo = "authority/landmine/arm-poster.jpg"
+focus = [0.5, 0.5]
+line = "A mine-detection rover with a 6-DoF extraction arm, for a Lebanese Army initiative; I built its autonomy software."
+
+[[readme.build]]
+kicker = "Computer vision"
+title = "OmniSign"
+href = "https://ramikronbi.com/projects/omnisign-lebanese-sign-language"
+photo = "authority/omnisign/omnisign-demo-poster.jpg"
+focus = [0.5, 0.5]
+line = "Recognizes Lebanese Sign Language from a camera in real time and turns it into text on phones, the web, and offline devices."
+
+[[readme.build]]
+kicker = "Robotics · vision"
+title = "BEMO, the smart interactive desk"
+href = "https://ramikronbi.com/projects/posture-aware-classroom-desk"
+photo = "authority/smart-desk/demo.webp"
+focus = [0.5, 0.75]
+line = "A desk that sees how you sit and adjusts its own height and tilt, with instant light feedback."
+
+[[readme.build]]
+kicker = "Embedded"
+title = "5-inch carbon-fiber FPV drone"
+href = "https://ramikronbi.com/projects/five-inch-carbon-fiber-fpv-drone"
+photo = "authority/fpv-drone/og.jpg"
+focus = [0.5, 0.5]
+line = "Designed around thrust, weight and current calculations, and tuned in Betaflight down to GPS and return-to-home."
 
 # The What I build reel (reel.py): one scene each, in this order.
 #   kicker   the discipline, shown small above the title

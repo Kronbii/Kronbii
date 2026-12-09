@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="985" height="134" viewBox="0 0 985 134" font-family="ConsolasFallback,Consolas,Menlo,monospace" role="img" aria-label="Chronos: Engineer. A technology and engineering laboratory in Lebanon. We incubate startups and work beside their founders as engineers, growing their ideas into working products.">
+<style>text { white-space: pre; }</style>
+<rect x=".5" y=".5" width="984" height="133" rx="15" fill="#0b0d0c" stroke="#1f2621"/>
+<g style="mix-blend-mode:screen" opacity=".85"><text x="33" y="50" font-size="26" font-weight="700" fill="#e08fd0">03</text><text x="35" y="50" font-size="26" font-weight="700" fill="#a6e68f">03</text></g><text x="34" y="50" font-size="26" font-weight="700" fill="#b7d3a8">03</text>
+<text x="100" y="49" font-size="22" font-weight="700" fill="#eef1ec">Chronos</text>
+<text x="218.8" y="48" font-size="15" fill="#b7d3a8">Engineer</text>
+<text x="951" y="48" font-size="13" fill="#7d867c" text-anchor="end">chronosleb.com ↗</text>
+<line x1="100" y1="66" x2="951" y2="66" stroke="#1f2621"/>
+<text x="100" y="92" font-size="14" fill="#b9c0b8">A technology and engineering laboratory in Lebanon. We incubate startups and work beside their</text>
+<text x="100" y="113" font-size="14" fill="#b9c0b8">founders as engineers, growing their ideas into working products.</text>
+</svg>

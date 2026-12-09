@@ -2,16 +2,9 @@
 <style>
 text { white-space: pre; }
 .fringe { mix-blend-mode: screen; opacity: .85; }
-.fm { transform: translateX(-.9px); animation: fm 9s ease-in-out infinite; }
-.fg { transform: translateX(.9px); animation: fg 9s ease-in-out infinite; }
-@keyframes fm { 0%, 100% { transform: translateX(-.7px); } 50% { transform: translateX(-2px); } }
-@keyframes fg { 0%, 100% { transform: translateX(.7px); } 50% { transform: translateX(2px); } }
-.still { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .fm, .fg { animation: none; }
-  .live { display: none !important; }
-  .still { display: inline !important; }
-}
+.fm { transform: translateX(-.9px); }
+.fg { transform: translateX(.9px); }
+.live { display: none; }
 </style>
 <defs><pattern id="of-cells" x="19" y="18" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0,0H6M0,0V6" stroke="#060807" stroke-width="1.2"/></pattern><pattern id="of-sea" x="19" y="18" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".8" fill="#1e2922"/></pattern></defs>
 <rect x=".5" y=".5" width="319" height="368" rx="12" fill="#0b0d0c" stroke="#1f2621"/>

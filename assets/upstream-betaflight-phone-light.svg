@@ -2,16 +2,9 @@
 <style>
 text { white-space: pre; }
 .fringe { mix-blend-mode: multiply; opacity: .85; }
-.fm { transform: translateX(-.9px); animation: fm 9s ease-in-out infinite; }
-.fg { transform: translateX(.9px); animation: fg 9s ease-in-out infinite; }
-@keyframes fm { 0%, 100% { transform: translateX(-.7px); } 50% { transform: translateX(-2px); } }
-@keyframes fg { 0%, 100% { transform: translateX(.7px); } 50% { transform: translateX(2px); } }
-.still { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .fm, .fg { animation: none; }
-  .live { display: none !important; }
-  .still { display: inline !important; }
-}
+.fm { transform: translateX(-.9px); }
+.fg { transform: translateX(.9px); }
+.live { display: none; }
 </style>
 <defs><clipPath id="bb-clip"><rect x="10" y="10" width="300" height="136" rx="10"/></clipPath></defs>
 <rect x=".5" y=".5" width="319" height="368" rx="12" fill="#f4f4ef" stroke="#deded5"/>

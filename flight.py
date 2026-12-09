@@ -17,6 +17,7 @@ An API failure leaves the last drawing in place and exits cleanly, so it can
 never stop the card's stats from updating.
 """
 import os
+import re
 import sys
 from datetime import date
 
@@ -299,6 +300,20 @@ def build_phone(cal, t):
 """
 
 
+# The README has been still since 2026-12-09: the finished grid, no quad.
+# Set STILL = False to bring the survey flight back.
+STILL = True
+
+
+def still(svg):
+    """The finished grid: the quad's group (the last one in the drawing) dropped, every animation removed."""
+    cut = svg.rfind('\n<g transform="translate(')
+    if cut != -1:
+        svg = svg[:cut] + '\n</svg>\n'
+    svg = re.sub(r'<defs>\s*<g id="quad">.*?</defs>\n?', '', svg, flags=re.S)
+    return re.sub(r'<animate(?:Transform)?\b[^>]*/>', '', svg)
+
+
 def main():
     try:
         cal = calendar()
@@ -309,9 +324,9 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     for theme, t in SAGE.items():
         with open(OUT.format(theme), 'w', encoding='utf-8') as f:
-            f.write(build(cal, t))
+            f.write(still(build(cal, t)) if STILL else build(cal, t))
         with open(PHONE_OUT.format(theme), 'w', encoding='utf-8') as f:
-            f.write(build_phone(cal, t))
+            f.write(still(build_phone(cal, t)) if STILL else build_phone(cal, t))
     print(f'wrote {OUT.format("light")} and {OUT.format("dark")} (and the phone pair): '
           f'{cal["totalContributions"]:,} contributions over {len(cal["weeks"])} weeks')
 

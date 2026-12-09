@@ -828,6 +828,15 @@ LABEL = ('What I build with, as an exploded assembly drawing of a composite robo
          'Betaflight, in C, C++ and Python.')
 
 
+
+# The README has been still since 2026-12-09: the assembly rests open.
+# Set STILL = False to bring back the close-and-open cycle.
+STILL = True
+BALLOON_MOTION = """.bal { animation: bal 15s infinite; }
+@keyframes bal { 0%, 28% { opacity: 1; } 36%, 88% { opacity: 0; } 96%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .L1, .L2, .L3, .L4, .bal { animation: none; } }"""
+
+
 def sheet(theme, W, H, drawing, drop, clip, L, rx, size=None, shift=('.75', '.2')):
     """
     The drawing on its sheet, plotted twice by the two pens, with the layers'
@@ -840,7 +849,7 @@ def sheet(theme, W, H, drawing, drop, clip, L, rx, size=None, shift=('.75', '.2'
     # timing: rest open, close, rest closed, open again -- 15 s, 24 beats at 96 BPM
     keys = []
     for _, _, i in L:
-        if not i:
+        if not i or STILL:
             continue
         keys.append(f'@keyframes c{i} {{ 0%, 34% {{ transform: none; animation-timing-function: cubic-bezier(.55,0,.3,1); }} '
                     f'{50 + i}% {{ transform: translateY({drop[i]:.1f}px); }} '
@@ -869,9 +878,7 @@ text {{ white-space: pre; }}
 .pm {{ transform: translate(-{shift[0]}px, -{shift[1]}px); }}
 .pg {{ transform: translate({shift[0]}px, {shift[1]}px); }}
 {chr(10).join(keys)}
-.bal {{ animation: bal 15s infinite; }}
-@keyframes bal {{ 0%, 28% {{ opacity: 1; }} 36%, 88% {{ opacity: 0; }} 96%, 100% {{ opacity: 1; }} }}
-@media (prefers-reduced-motion: reduce) {{ .L1, .L2, .L3, .L4, .bal {{ animation: none; }} }}
+{'' if STILL else BALLOON_MOTION}
 </style>
 <defs>{clip}<g id="dwg">{drawing}</g></defs>
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="{rx}" fill="{paper}" stroke="{t['edge']}"/>

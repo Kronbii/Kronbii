@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 320 170" font-family="ConsolasFallback,Consolas,Menlo,monospace" role="img" aria-label="Chronos: Engineer. A technology and engineering laboratory in Lebanon. We incubate startups and work beside their founders as engineers, growing their ideas into working products.">
+<style>text { white-space: pre; }</style>
+<rect x=".5" y=".5" width="319" height="169" rx="12" fill="#f4f4ef" stroke="#deded5"/>
+<g style="mix-blend-mode:multiply" opacity=".85"><text x="13" y="36" font-size="22" fill="#a03f8c" text-anchor="start" font-weight="700" textLength="26.4" lengthAdjust="spacingAndGlyphs">03</text><text x="15" y="36" font-size="22" fill="#4b8a35" text-anchor="start" font-weight="700" textLength="26.4" lengthAdjust="spacingAndGlyphs">03</text></g><text x="14" y="36" font-size="22" fill="#4d6b40" text-anchor="start" font-weight="700" textLength="26.4" lengthAdjust="spacingAndGlyphs">03</text>
+<text x="50.4" y="36" font-size="20" fill="#161a16" text-anchor="start" font-weight="700" textLength="84" lengthAdjust="spacingAndGlyphs">Chronos</text>
+<text x="306" y="36" font-size="11" fill="#646b63" text-anchor="end" textLength="105.6" lengthAdjust="spacingAndGlyphs">chronosleb.com ↗</text>
+<text x="14" y="58" font-size="13" fill="#4d6b40" text-anchor="start" textLength="62.4" lengthAdjust="spacingAndGlyphs">Engineer</text>
+<line x1="14" y1="69" x2="306" y2="69" stroke="#deded5"/>
+<text x="14" y="88" font-size="12" fill="#3e443e" text-anchor="start" textLength="280.8" lengthAdjust="spacingAndGlyphs">A technology and engineering laboratory</text>
+<text x="14" y="104.5" font-size="12" fill="#3e443e" text-anchor="start" textLength="259.2" lengthAdjust="spacingAndGlyphs">in Lebanon. We incubate startups and</text>
+<text x="14" y="121" font-size="12" fill="#3e443e" text-anchor="start" textLength="288" lengthAdjust="spacingAndGlyphs">work beside their founders as engineers,</text>
+<text x="14" y="137.5" font-size="12" fill="#3e443e" text-anchor="start" textLength="230.4" lengthAdjust="spacingAndGlyphs">growing their ideas into working</text>
+<text x="14" y="154" font-size="12" fill="#3e443e" text-anchor="start" textLength="64.8" lengthAdjust="spacingAndGlyphs">products.</text>
+</svg>

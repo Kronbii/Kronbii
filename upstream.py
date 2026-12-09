@@ -569,8 +569,21 @@ def label(p, facts):
     return f'{p["name"]}: {len(prs)} merged pull requests of mine. {listed}.'
 
 
+# The README has been still since 2026-12-09: every card shows its still frame.
+# Set STILL = False to bring the scope sweep, the scrolling log and the race back.
+STILL = True
+
+
 def style(t):
-    """The cards' shared CSS: the lens fringe breathing, and a still frame for reduced motion."""
+    """The cards' shared CSS: the lens fringe, and the still frame (always, or under reduced motion)."""
+    if STILL:
+        return f"""<style>
+text {{ white-space: pre; }}
+.fringe {{ mix-blend-mode: {t['blend']}; opacity: .85; }}
+.fm {{ transform: translateX(-.9px); }}
+.fg {{ transform: translateX(.9px); }}
+.live {{ display: none; }}
+</style>"""
     return f"""<style>
 text {{ white-space: pre; }}
 .fringe {{ mix-blend-mode: {t['blend']}; opacity: .85; }}

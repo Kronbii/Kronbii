@@ -163,7 +163,7 @@ def wrap(text, width):
     return lines + [line]
 
 
-def work_svg(i, job, t):
+def work_card_svg(i, job, t):
     """
     One employer, as a card the width of the profile card: a fringed index
     number, the organization and what it is, my role, and how the organization
@@ -273,7 +273,7 @@ text {{ white-space: pre; }}
 """
 
 
-def work_phone_svg(i, job, t):
+def work_card_phone_svg(i, job, t):
     """
     One employer at phone size, stacked: the fringed index and the
     organization's name on one line with its site at the right, then what it
@@ -320,6 +320,71 @@ text {{ white-space: pre; }}
 @keyframes fg {{ 0%, 100% {{ transform: translateX(0); }} 50% {{ transform: translateX(1.4px); }} }}
 @media (prefers-reduced-motion: reduce) {{ .fm, .fg {{ animation: none; }} }}
 </style>
+<rect x=".5" y=".5" width="{w - 1}" height="{h - 1:g}" rx="12" fill="{t['bg']}" stroke="{t['edge']}"/>
+{chr(10).join(out)}
+</svg>
+"""
+
+
+# Where I work, as one row per place (since 2026-12-09): number, name, my role
+# and its site, then two lines on what it is and what I do there (`line` in
+# profile.toml). Still. The fuller cards above (work_card_svg, with the
+# place's own description, `about`) are kept for when they come back.
+
+def work_svg(i, job, t):
+    lines = wrap(job['line'], int((WIDTH - 100 - 40) / (14 * ADVANCE)))
+    if len(lines) > 2:
+        print(f"warning: {job['org']}'s line takes {len(lines)} lines on desktop; two read best")
+    h = 92 + 21 * len(lines)
+    m, g = t['fringe'][1], t['fringe'][0]
+    num = f'{i + 1:02d}'
+    idx = lambda fill, dx: f'<text x="{34 + dx:g}" y="50" font-size="26" font-weight="700" fill="{fill}">{num}</text>'
+    role_x = 100 + (len(job['org']) + 2) * 22 * ADVANCE
+    body = '\n'.join(f'<text x="100" y="{92 + 21 * k}" font-size="14" fill="{t["fg"]}">{esc(l)}</text>'
+                     for k, l in enumerate(lines))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{h}" viewBox="0 0 {WIDTH} {h}" font-family="{FONT}" role="img" aria-label="{esc(job['org'])}: {esc(job['role'])}. {esc(job['line'])}">
+<style>text {{ white-space: pre; }}</style>
+<rect x=".5" y=".5" width="{WIDTH - 1}" height="{h - 1}" rx="15" fill="{t['bg']}" stroke="{t['edge']}"/>
+<g style="mix-blend-mode:{t['blend']}" opacity=".85">{idx(m, -1)}{idx(g, 1)}</g>{idx(t['brand'], 0)}
+<text x="100" y="49" font-size="22" font-weight="700" fill="{t['ink']}">{esc(job['org'])}</text>
+<text x="{role_x:g}" y="48" font-size="15" fill="{t['key']}">{esc(job['role'])}</text>
+<text x="{WIDTH - 34}" y="48" font-size="13" fill="{t['muted']}" text-anchor="end">{esc(job['site'])} ↗</text>
+<line x1="100" y1="66" x2="{WIDTH - 34}" y2="66" stroke="{t['edge']}"/>
+{body}
+</svg>
+"""
+
+
+def work_phone_svg(i, job, t):
+    """The row at phone size, stacked: number, name and site; role; a rule; the line, wrapped."""
+    pad, w = 14, PHONE_W
+    inner = w - 2 * pad
+    m, g = t['fringe'][1], t['fringe'][0]
+    num = f'{i + 1:02d}'
+    role = balanced(job['role'], int(inner / (13 * ADVANCE)))
+    lines = wrap(job['line'], int(inner / (12 * ADVANCE)))
+
+    def line(x, y, s, size, fill, anchor='start', extra=''):
+        return (f'<text x="{x:g}" y="{y:g}" font-size="{size}" fill="{fill}" text-anchor="{anchor}"{extra} '
+                f'textLength="{len(s) * size * ADVANCE:g}" lengthAdjust="spacingAndGlyphs">{esc(s)}</text>')
+
+    y = 36
+    idx = lambda fill, dx: line(pad + dx, y, num, 22, fill, extra=' font-weight="700"')
+    out = [f'<g style="mix-blend-mode:{t["blend"]}" opacity=".85">{idx(m, -1)}{idx(g, 1)}</g>{idx(t["brand"], 0)}',
+           line(pad + 2 * 22 * ADVANCE + 10, y, job['org'], 20, t['ink'], extra=' font-weight="700"'),
+           line(w - pad, y, f'{job["site"]} ↗', 11, t['muted'], anchor='end')]
+    y += 22
+    for s_ in role:
+        out.append(line(pad, y, s_, 13, t['key']))
+        y += 17
+    out.append(f'<line x1="{pad}" y1="{y - 6:g}" x2="{w - pad}" y2="{y - 6:g}" stroke="{t["edge"]}"/>')
+    y += 13
+    for s_ in lines:
+        out.append(line(pad, y, s_, 12, t['fg']))
+        y += 16.5
+    h = y - 16.5 + 16
+    return f"""{phone_root(h, f"{esc(job['org'])}: {esc(job['role'])}. {esc(job['line'])}")}
+<style>text {{ white-space: pre; }}</style>
 <rect x=".5" y=".5" width="{w - 1}" height="{h - 1:g}" rx="12" fill="{t['bg']}" stroke="{t['edge']}"/>
 {chr(10).join(out)}
 </svg>
@@ -426,7 +491,7 @@ def main():
     blocks = [
         (LINKS_START, LINKS_END, '\n'.join(picture(f'link-{slug(l["label"])}', l['label'], l['href']) for l in links)),
         (WORK_START, WORK_END, '\n<br/>\n'.join(
-            picture(f'work-{slug(j["org"])}', f'{j["org"]}, {j["full"]}: {j["role"]}', j['href']) for j in jobs)),
+            picture(f'work-{slug(j["org"])}', f'{j["org"]}: {j["role"]}. {j["line"]}', j['href']) for j in jobs)),
     ]
     for start, end, body in blocks:
         if start in text and end in text:
