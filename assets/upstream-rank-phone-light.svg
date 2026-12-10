@@ -1,11 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="282.2" height="46" viewBox="0 0 282.2 46" font-family="ConsolasFallback,Consolas,Menlo,monospace" role="img" aria-label="#10 in Lebanon by public commits · committers.top">
-<style>
-text { white-space: pre; }
-.fringe { mix-blend-mode: multiply; opacity: .85; }
-.fm { transform: translateX(-.9px); }
-.fg { transform: translateX(.9px); }
-.live { display: none; }
-</style>
+<style>text { white-space: pre; }</style>
 <rect x=".75" y=".75" width="280.7" height="44.5" rx="22.25" fill="#f4f4ef" stroke="#deded5" stroke-width="1.5"/>
 <g style="mix-blend-mode:multiply" opacity=".85"><text x="13.2" y="30.7" font-size="22" fill="#a03f8c" font-weight="700" text-anchor="start" textLength="39.6" lengthAdjust="spacingAndGlyphs">#10</text><text x="14.8" y="30.7" font-size="22" fill="#4b8a35" font-weight="700" text-anchor="start" textLength="39.6" lengthAdjust="spacingAndGlyphs">#10</text></g>
 <text x="14" y="30.7" font-size="22" fill="#4d6b40" font-weight="700" text-anchor="start" textLength="39.6" lengthAdjust="spacingAndGlyphs">#10</text>
