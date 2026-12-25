@@ -74,8 +74,8 @@ def open_reports(repo, folder):
 
 def issues(repo, folder):
     events = {e["key"]: e for e in ask(folder, "watch.py", "events")}
-    known = {}
-    for i in json.loads(gh("issue", "list", "-R", repo, "--label", "event", "--state", "all", "--limit", "300", "--json", "number,state,body,createdAt")):
+    known = {}  # found by the hidden key in their text, and only among mine; the label is for people
+    for i in json.loads(gh("issue", "list", "-R", repo, "--author", ME, "--state", "all", "--limit", "300", "--json", "number,state,body,createdAt")):
         if m := re.search(KEY.format("(.+?)"), i["body"]):
             known[m[1]] = i
     fresh = [e for k, e in events.items() if k not in known and not e["over"]]
