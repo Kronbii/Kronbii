@@ -52,6 +52,7 @@ def merge_reports(repo, folder):
 
 def open_reports(repo, folder):
     git = lambda *a: run("git", *a, cwd=folder)
+    git("fetch", "-q", "--depth", "1", "origin", "main")  # has the reports that were merged a moment ago
     branches = {line.split("refs/heads/")[1] for line in git("ls-remote", "--heads", "origin", "report/*").splitlines()}
     for back in (3, 2, 1):
         day = str(NOW.date() - dt.timedelta(days=back))
