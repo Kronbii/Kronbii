@@ -60,7 +60,7 @@ jobs:
         run: |-
           git add .
           git diff
-          git config --global user.email "github-actions-bot@kronbii.github.io"
-          git config --global user.name "Kronbii/GitHub-Actions-Bot"
+          git config --global user.email "145912020+Kronbii@users.noreply.github.com"
+          git config --global user.name "kronbii"
           git commit -m "Updated README" -a || echo "No changes to commit"
           git push
