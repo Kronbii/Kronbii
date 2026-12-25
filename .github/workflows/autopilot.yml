@@ -1,0 +1,26 @@
+# Looks after the Dependabot PRs of my public repos (autopilot/automerge.py): merges what passes, retries, and closes what
+# stays stuck. AUTOPILOT_TOKEN is a classic token with only the scopes public_repo and workflow, so that the merges are
+# mine and updates of workflow files are allowed. GitHub starts scheduled runs late or not at all, hence the many times.
+name: Autopilot
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: autopilot
+jobs:
+  dependabot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.AUTOPILOT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::AUTOPILOT_TOKEN is not set yet, so there is nothing to do"
+            exit 0
+          fi
+          python3 autopilot/automerge.py
