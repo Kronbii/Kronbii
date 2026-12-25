@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Look after the Dependabot PRs of Kronbii's public repos, so that none needs a person. Try it with --dry-run.
 
-Merge   one PR per repo and run, when it has a build or test check, every check passes and there is no conflict. New
+Merge   approve and merge one PR per repo and run, when it has a build or test check, every check passes and there is no conflict. New
         releases must have had some days to be found bad: the repos' Dependabot config holds them back for 7 days
         ("cooldown"); a PR from before that, or from a repo without it, has to be 3 days old.
 Retry   failed checks once, and a conflict that Dependabot has not solved by itself.
@@ -14,7 +14,7 @@ DRY = "--dry-run" in sys.argv
 NOW = dt.datetime.now(dt.timezone.utc)
 DAY = dt.timedelta(days=1)
 NOT_A_BUILD = {".github/dependabot.yml", ".github/dependabot.yaml", "Vercel Preview Comments"}
-FIELDS = "number,title,url,createdAt,headRefName,mergeable,statusCheckRollup,headRefOid,comments"
+FIELDS = "number,title,url,createdAt,headRefName,mergeable,statusCheckRollup,headRefOid,comments,latestReviews"
 RECREATE = "@dependabot recreate"
 
 
@@ -80,6 +80,20 @@ def rerun(repo, p):
     return bool(first)
 
 
+def approve(repo, p):
+    """A review that says what the decision rests on. The merge does not depend on it."""
+    if any(r["author"]["login"] == "Kronbii" and r["state"] == "APPROVED" for r in p["latestReviews"]):
+        return
+    checks = sorted({(c.get("name") or c.get("context")) for c in p["statusCheckRollup"]} - NOT_A_BUILD)
+    action = p["headRefName"].startswith("dependabot/github_actions/")
+    body = (f"Approved automatically by my merge rules: {'an update of a GitHub action' if action else 'not a major update'}, no conflict, and "
+            f"{'this check passes' if len(checks) == 1 else f'these {len(checks)} checks pass'}: {', '.join(checks)}.")
+    try:
+        gh("pr", "review", str(p["number"]), "-R", repo, "--approve", "--body", body)
+    except (RuntimeError, subprocess.TimeoutExpired) as e:
+        print(f"{NOW:%F %H:%M} {p['url']} no review: {e}", flush=True)
+
+
 def look_after(name):
     repo, merged = f"Kronbii/{name}", False
     since = cooldown_since(name)
@@ -95,6 +109,7 @@ def look_after(name):
             if action == "merge":
                 merged = True
                 if not DRY:
+                    approve(repo, p)
                     gh("pr", "merge", n, "-R", repo, "--merge", "--match-head-commit", p["headRefOid"])
             elif action == "recreate" and not DRY:
                 gh("pr", "comment", n, "-R", repo, "--body", RECREATE)
