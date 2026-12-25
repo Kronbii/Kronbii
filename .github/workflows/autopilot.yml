@@ -1,6 +1,7 @@
 # Looks after the Dependabot PRs of my public repos (autopilot/automerge.py): merges what passes, retries, and closes what
-# stays stuck. AUTOPILOT_TOKEN is a fine-grained token that can write contents, pull requests, workflows and actions, so
-# that the merges are mine and updates of workflow files are allowed.
+# stays stuck. Then turns the data of my log repos into reports, issues and briefings (autopilot/logs.py).
+# AUTOPILOT_TOKEN is a fine-grained token that can write contents, pull requests, issues, discussions, workflows and
+# actions, so that all of it is mine and updates of workflow files are allowed.
 # Each run waits for the timer of the "hourly" environment and starts the next one, because GitHub starts scheduled runs
 # late or not at all. The schedule only starts the chain again if it ever stops. To stop everything, disable this workflow
 # in the Actions tab.
@@ -15,23 +16,29 @@ permissions:
 concurrency:
   group: autopilot # one chain at a time: a second start waits here and is replaced by the next one
 jobs:
-  dependabot:
+  work:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ secrets.AUTOPILOT_TOKEN }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
-      - env:
-          GH_TOKEN: ${{ secrets.AUTOPILOT_TOKEN }}
+      - name: Dependabot PRs
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "::notice::AUTOPILOT_TOKEN is not set yet, so there is nothing to do"
             exit 0
           fi
           python3 autopilot/automerge.py
+      - name: Reports, issues and briefings of the logs
+        if: ${{ !cancelled() && env.GH_TOKEN != '' }}
+        run: |
+          gh auth setup-git
+          python3 autopilot/logs.py
   next:
-    needs: dependabot
+    needs: work
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
