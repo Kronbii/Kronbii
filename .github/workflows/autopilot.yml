@@ -1,6 +1,6 @@
 # Looks after the Dependabot PRs of my public repos (autopilot/automerge.py): merges what passes, retries, and closes what
-# stays stuck. AUTOPILOT_TOKEN is a classic token with only the scopes public_repo and workflow, so that the merges are
-# mine and updates of workflow files are allowed. GitHub starts scheduled runs late or not at all, hence the many times.
+# stays stuck. AUTOPILOT_TOKEN is a fine-grained token that can write contents, pull requests, workflows and actions, so that
+# the merges are mine and updates of workflow files are allowed. GitHub starts scheduled runs late or not at all, hence the many times.
 name: Autopilot
 on:
   schedule:
