@@ -1,26 +1,48 @@
 # Looks after the Dependabot PRs of my public repos (autopilot/automerge.py): merges what passes, retries, and closes what
-# stays stuck. AUTOPILOT_TOKEN is a fine-grained token that can write contents, pull requests, workflows and actions, so that
-# the merges are mine and updates of workflow files are allowed. GitHub starts scheduled runs late or not at all, hence the many times.
+# stays stuck. AUTOPILOT_TOKEN is a fine-grained token that can write contents, pull requests, workflows and actions, so
+# that the merges are mine and updates of workflow files are allowed.
+# Each run waits for the timer of the "hourly" environment and starts the next one, because GitHub starts scheduled runs
+# late or not at all. The schedule only starts the chain again if it ever stops. To stop everything, disable this workflow
+# in the Actions tab.
 name: Autopilot
 on:
   schedule:
-    - cron: "11,41 * * * *"
+    - cron: "11 */3 * * *"
   workflow_dispatch:
 permissions:
   contents: read
+  actions: write
 concurrency:
-  group: autopilot
+  group: autopilot # one chain at a time: a second start waits here and is replaced by the next one
 jobs:
   dependabot:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      GH_TOKEN: ${{ secrets.AUTOPILOT_TOKEN }}
     steps:
       - uses: actions/checkout@v7
-      - run: |
+        with:
+          ref: main
+      - env:
+          GH_TOKEN: ${{ secrets.AUTOPILOT_TOKEN }}
+        run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "::notice::AUTOPILOT_TOKEN is not set yet, so there is nothing to do"
             exit 0
           fi
           python3 autopilot/automerge.py
+  next:
+    needs: dependabot
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: hourly
+    steps:
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for try in 1 2 3 4 5; do
+            gh workflow run autopilot.yml -R "$GITHUB_REPOSITORY" --ref main && exit 0
+            sleep 60
+          done
+          exit 1
