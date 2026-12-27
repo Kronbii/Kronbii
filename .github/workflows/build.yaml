@@ -55,7 +55,7 @@ jobs:
         env:
           ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN || github.token }}
           USER_NAME: Kronbii
-        run: python upstream.py
+        run: python open_source.py
       - name: Commit
         run: |-
           git add .

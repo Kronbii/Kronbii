@@ -199,7 +199,7 @@ role = "Embedded Systems, Robotics and Vision Engineer"
 href = "https://oreyeon.com"
 site = "oreyeon.com"
 about = "An airside intelligence company. Its Runway Surface Monitoring System detects, geolocates and reports foreign object debris and pavement damage on airport runways in real time."
-line = "Real-time vision for airport runway safety. I work on embedded perception for its Runway Surface Monitoring System, on NVIDIA Jetson."
+line = "Real-time vision for airport runway safety. I work on embedded perception for its Runway Surface Monitoring System."
 
 [[readme.work]]
 org = "CNRS-L"
@@ -317,3 +317,104 @@ project = "5-inch carbon-fiber FPV drone"
 href = "https://ramikronbi.com/projects/five-inch-carbon-fiber-fpv-drone"
 scene = "fpv"
 line = "A 5-inch carbon-fiber FPV drone, designed and built around thrust, weight, and current calculations, and tuned in Betaflight down to GPS and return-to-home."
+
+# ── the README since 2026-12-27 ─────────────────────────────────────────────
+# page.py draws the README from these, in the look of ramikronbi.com and in its
+# words, and writes README.md. After a change here, run:  python page.py
+# The [readme] tables above belong to the earlier versions, kept for later.
+[page.header]
+name = "Rami Kronbi"
+what = ["Robotics, vision &", "embedded systems engineer"]
+alt = "Rami Kronbi, robotics, vision and embedded systems engineer. A cedar in the fog, with my name signed in Arabic beside it."
+
+[page]
+sections = [
+  { id = "work",  title = "Where I work.",   hot = "work" },
+  { id = "build", title = "Things I build.", hot = "build" },
+  { id = "open",  title = "Open source.",    hot = "source" },
+]
+# The first is drawn filled, as the main one.
+links = [
+  { label = "ramikronbi.com", href = "https://ramikronbi.com" },
+  { label = "LinkedIn",       href = "https://linkedin.com/in/rami-kronbi" },
+  { label = "YouTube",        href = "https://www.youtube.com/@RamiKronbi" },
+  { label = "Instagram",      href = "https://instagram.com/ramikronbi" },
+  { label = "DEV",            href = "https://dev.to/ramikronbi" },
+  { label = "Medium",         href = "https://medium.com/@ramikronbi" },
+  { label = "Substack",       href = "https://substack.com/@kronbii" },
+  { label = "Email",          href = "mailto:ramykronby@gmail.com" },
+]
+
+# photo: a picture of the site's, under its public/images. focus: the part to
+# keep, across and down, from 0 to 1 (focus_phone where a phone needs another).
+# Oreyeon: only what it publishes itself, never the tools or hardware it uses.
+[[page.work]]
+title = "Oreyeon"
+role = "Embedded systems & vision engineer"
+href = "https://oreyeon.com"
+photo = "authority/oreyeon/patrol-takeoff-1200.webp"
+focus = [0.5, 0.42]
+focus_phone = [0.72, 0.5]
+credit = "Photo: Oreyeon"
+line = "Real-time vision that finds debris and damage on airport runways, in Europe and the United States."
+
+[[page.work]]
+title = "CNRS-L"
+role = "Research and development engineer"
+href = "https://cnrs.edu.lb"
+photo = "authority/cnrs-l/sprig/sprig-900.webp"
+fill = 1.0
+line = "Solutions for Lebanon’s infrastructure, used by the government and across the Arab region."
+
+[[page.work]]
+title = "Chronos"
+role = "Founding engineer"
+href = "https://chronosleb.com"
+photo = "authority/chronos/glove/004.avif"
+fill = 0.88
+credit = "Render: Chronos"
+line = "Our lab and incubator turns founders’ ideas into working products. First, a sign-language glove."
+
+# The site's own first six, in its order.
+[[page.build]]
+title = "Landmine robot"
+href = "https://ramikronbi.com/projects/landmine-detection-extraction-robot"
+photo = "cards/landmine-detection-extraction-robot-1280.webp"
+focus = [0.4, 0.7]
+focus_phone = [0.42, 0.7]
+line = "Finds landmines and clears its own path, for a Lebanese Army initiative. I led all its software."
+
+[[page.build]]
+title = "Rotor-loss recovery"
+href = "https://ramikronbi.com/projects/quadrotor-rotor-fault-recovery"
+photo = "cards/rotor-recovery-880.webp"
+focus = [0.45, 0.5]
+line = "Notices a lost rotor in a fraction of a second, and keeps flying. In simulation."
+
+[[page.build]]
+title = "Smart interactive desk"
+href = "https://ramikronbi.com/projects/posture-aware-classroom-desk"
+photo = "cards/posture-aware-classroom-desk-640.webp"
+focus = [0.5, 0.5]
+line = "Sees how you sit, and adjusts its own height and tilt."
+
+[[page.build]]
+title = "Autonomous race car"
+href = "https://ramikronbi.com/projects/brainiacs-autonomous-race-car"
+photo = "cards/brainiacs-autonomous-race-car-880.webp"
+focus = [0.5, 0.62]
+line = "Reads the course’s traffic signs and steers itself. Built from scratch in 20 days."
+
+[[page.build]]
+title = "Thermal super-resolution"
+href = "https://ramikronbi.com/projects/thermal-super-resolution"
+photo = "cards/thermal-night-drive-880.webp"
+focus = [0.4, 0.5]
+line = "Makes thermal images sharper, fast enough to run beside the sensor."
+
+[[page.build]]
+title = "5-inch FPV drone"
+href = "https://ramikronbi.com/projects/five-inch-carbon-fiber-fpv-drone"
+photo = "cards/fpv-drone-finished-880.webp"
+focus = [0.5, 0.42]
+line = "Designed and built from thrust, weight and current sums, down to GPS return-to-home."
