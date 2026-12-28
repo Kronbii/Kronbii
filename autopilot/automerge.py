@@ -8,7 +8,7 @@ Retry   failed checks once, and a conflict that Dependabot has not solved by its
 Close   what still cannot be merged after 3 days, and major updates after 1 day. Dependabot offers the next version.
 Only PRs opened by Dependabot are touched.
 """
-import datetime as dt, json, re, subprocess, sys
+import datetime as dt, json, re, subprocess, sys, time
 
 DRY = "--dry-run" in sys.argv
 NOW = dt.datetime.now(dt.timezone.utc)
@@ -94,10 +94,23 @@ def approve(repo, p):
         print(f"{NOW:%F %H:%M} {p['url']} no review: {e}", flush=True)
 
 
+def pull_requests(repo, *args):
+    """The open pull requests, once GitHub knows which of them conflict.
+
+    It only works that out when somebody asks, and forgets it whenever the main branch changes, so the first answer is
+    often UNKNOWN. Asking again a few seconds later gets the real one.
+    """
+    for left in range(5, -1, -1):
+        found = json.loads(gh("pr", "list", "-R", repo, *args))
+        if not left or all(p["mergeable"] != "UNKNOWN" for p in found):
+            return found
+        time.sleep(5)
+
+
 def look_after(name):
     repo, merged = f"Kronbii/{name}", False
     since = cooldown_since(name)
-    for p in json.loads(gh("pr", "list", "-R", repo, "--author", "app/dependabot", "--limit", "50", "--json", FIELDS)):
+    for p in pull_requests(repo, "--author", "app/dependabot", "--limit", "50", "--json", FIELDS):
         n = str(p["number"])
         try:
             action, reason = decide(p, since)
