@@ -6,7 +6,7 @@ Issue      one per event (a strong earthquake, a thunderstorm, a silent station.
 Briefing   one discussion a day, from 05:00 UTC.
 Each repo has a report.py and a watch.py that read its data and print what to say; they do not get the token.
 """
-import datetime as dt, json, os, re, subprocess, sys, tempfile
+import datetime as dt, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 
 REPOS = ["lebanon-weather-log", "sky-and-ground-log"]
@@ -35,16 +35,44 @@ def say(repo, text):
     print(f"{NOW:%F %H:%M} {repo}: {text}", flush=True)
 
 
+def pull_requests(repo, *args):
+    """The open pull requests, once GitHub knows which of them conflict.
+
+    It only works that out when somebody asks, and forgets it whenever the main branch changes, so the first answer is
+    often UNKNOWN. Asking again a few seconds later gets the real one.
+    """
+    for left in range(5, -1, -1):
+        found = json.loads(gh("pr", "list", "-R", repo, *args))
+        if not left or all(p["mergeable"] != "UNKNOWN" for p in found):
+            return found
+        time.sleep(5)
+
+
+def merge(repo, p):
+    """Merge a pull request. Main moves with every merge and every new reading, and GitHub then says to try again."""
+    for left in range(3, -1, -1):
+        try:
+            return gh("pr", "merge", str(p["number"]), "-R", repo, "--merge", "--delete-branch", "--match-head-commit", p["headRefOid"])
+        except RuntimeError:
+            if not left:
+                raise
+            time.sleep(5)
+
+
 def merge_reports(repo, folder):
     fields = "number,title,headRefName,headRefOid,createdAt,mergeable,statusCheckRollup,author,isCrossRepository"
-    for p in json.loads(gh("pr", "list", "-R", repo, "--limit", "60", "--json", fields)):
+    for p in pull_requests(repo, "--limit", "60", "--json", fields):
         # Only my own branches: anybody can open a pull request from a fork.
         if p["isCrossRepository"] or p["author"]["login"] != ME or not p["headRefName"].startswith("report/"):
             continue
         n, results = str(p["number"]), [c.get("conclusion") or c.get("state") for c in p["statusCheckRollup"]]
-        if results and all(r == "SUCCESS" for r in results) and p["mergeable"] == "MERGEABLE":
-            gh("pr", "merge", n, "-R", repo, "--merge", "--delete-branch", "--match-head-commit", p["headRefOid"])
-            say(repo, f"merged {p['title']}")
+        passed = results and all(r == "SUCCESS" for r in results)
+        if passed and p["mergeable"] != "CONFLICTING":
+            try:
+                merge(repo, p)
+                say(repo, f"merged {p['title']}")
+            except (RuntimeError, subprocess.TimeoutExpired) as e:
+                print(f"::warning::{repo}: could not merge {p['title']}: {e}", flush=True)
         elif NOW - dt.datetime.fromisoformat(p["createdAt"].replace("Z", "+00:00")) > dt.timedelta(days=1):
             gh("pr", "close", n, "-R", repo, "--delete-branch", "--comment", "Closed automatically: it could not be merged within a day. A new one is opened if the day is still recent.")
             say(repo, f"closed {p['title']}")
