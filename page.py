@@ -21,8 +21,8 @@ import tomllib
 import numpy as np
 from PIL import Image, ImageOps
 
-from faces import Sheet
-from look import LOOK, P_W, ROUND, W, button, cards, heading, picture, plain, save, svg
+from faces import Sheet, width
+from look import LOOK, P_W, ROUND, W, arrow, button, cards, picture, plain, poster, save, still, svg
 
 SITE = os.environ.get('SITE', os.path.expanduser('~/repos/portfolio-website'))
 IMG = f'{SITE}/public/images'
@@ -43,11 +43,6 @@ def mix(a, b, k):
     return a * k + b * (1 - k)
 
 
-# ── the header: the site's first screen, without anybody in it ──────────────
-SCENE = {'dark': dict(fog=mix(rgb('#cbcf97'), rgb('#191914'), .27), far=.2, sign='#f0f0ec'),
-         'light': dict(fog=mix(rgb('#f3f4ea'), rgb('#e0e0d7'), .8), far=.22, sign='#5b5e25')}
-
-
 def lay(cv, im, x, y, op=1.):
     a = np.asarray(im.convert('RGBA'), np.float32) / 255
     x, y, (H, W_) = round(x), round(y), cv.shape[:2]
@@ -57,54 +52,65 @@ def lay(cv, im, x, y, op=1.):
     cv[y0:y1, x0:x1] = cv[y0:y1, x0:x1] * (1 - al) + p[..., :3] * al
 
 
-def wide(path, w):
-    im = Image.open(path).convert('RGBA')
-    return im.resize((round(w), round(w * im.height / im.width)), Image.LANCZOS)
-
-
-def scene(theme, w, h, tree, far, glow, ground=(.8, 1)):
-    """The forest in fog and the cedar in front of it, at twice the size; tree and far are (x, y, width)."""
-    k, t, bg = 2, SCENE[theme], rgb(LOOK[theme]['bg'])
-    cv = np.ones((h * k, w * k, 3), np.float32) * bg
-    yy, xx = np.mgrid[0:h * k, 0:w * k].astype(np.float32) / k
-    d = np.hypot((xx - glow[0]) / glow[2], (yy - glow[1]) / glow[3])
-    a = np.interp(d, [0, .3, .7, 1.05], [1, 1, .55, 0]).astype(np.float32)[..., None]
-    cv = cv * (1 - a) + t['fog'] * a
-    lay(cv, wide(f'{IMG}/vneo/cedar/far.webp', far[2] * k), far[0] * k, far[1] * k, t['far'])
-    lay(cv, wide(f'{IMG}/vneo/cedar/tree-1334.webp', tree[2] * k), tree[0] * k, tree[1] * k)
-    floor = np.clip((np.arange(h * k) / (h * k) - ground[0]) / (ground[1] - ground[0]), 0, 1).astype(np.float32)[:, None, None]
-    floor = floor * floor * (3 - 2 * floor)
-    cv = cv * (1 - floor) + bg * floor
-    cv += np.random.default_rng(7).normal(0, .006, cv.shape[:2] + (1,))        # a trace of grain, so the fog has no steps in it
-    return Image.fromarray((cv.clip(0, 1) * 255).round().astype(np.uint8))
-
-
+# ── the header: the site's first screen ─────────────────────────────────────
 def signature():
     src = open(f'{SITE}/src/components/vneo/signature-strokes.ts', encoding='utf-8').read()
     return ''.join(re.findall(r"\bd: '([^']+)'", src))
 
 
 def header(c, strokes, phone=False):
+    """
+    My name and my signature as land on a map (first.tsx there): level lines
+    are the edges of wide strokes laid on each other from the outside in, and
+    what I stand for is written on one of them, in a gap.
+    """
+    hexa = lambda v: '#' + ''.join(f'{round(x * 255):02x}' for x in v)
+
     def make(theme, t):
         s = Sheet()
+        ink, bg = rgb(t['ink']), rgb(t['bg'])
         if phone:
-            w, h = P_W, 344
-            im = scene(theme, w, h, (-30, -128, 330), (-70, -90, 480), (190, 140, 250, 190), (.5, .74))
-            sw, sx, sy = 246, 58, 108
-            words = [s.text('name', 20, h - 72, c['name'], 41, t['ink'], -.035)]
-            words += [s.text('mid', 21, h - 47 + i * 20, l, 15.5, t['ink'], -.012) for i, l in enumerate(c['what'])]
+            w, h, wide, x0, y0, gap, last, at, base, small = P_W, 326, 248, 36, 62, 270, 10, 2520 + 270 * 3, 2520, 14.5
+            around = '<use href="#sig"/><path d="M0 1826H4579V2520H0Z"/>'
+            k, land = wide / 4579, '<use href="#sig"/>'
         else:
-            w, h = W, 400
-            im = scene(theme, w, h, (18, -196, 560), (-242, -230, 1120), (450, 210, 520, 330))
-            sw, sx, sy = 560, 216, 128
-            words = [s.text('name', 172, h - 66, c['name'], 50, t['ink'], -.035),
-                     s.text('mid', 174, h - 37, ' '.join(c['what']), 18, t['ink'], -.012)]
+            w, h, wide, x0, y0, gap, last, at, base, small = W, 384, 640, 94, 134, 196, 15, 884 + 196 * 3, 884, 14
+            around = ('<path d="M0 190H4540V884H0Z"/><g transform="translate(5485 0)"><use href="#sig"/>'
+                      '<path d="M420 380L1760 420V860L1387 960H895Z"/></g>')
+            k, land = wide / 10064, '<use href="#sig" x="5485"/>'
+        lines = ''.join(
+            f'<use href="#land" fill="none" stroke="{hexa(mix(ink, bg, .56 * (1 - n / (last + 1))))}" stroke-width="{2 * gap * n}"/>'
+            f'<use href="#land" fill="{t["bg"]}" stroke="{t["bg"]}" stroke-width="{2 * (gap * n - .5 / k):.0f}"/>'
+            for n in range(last, 0, -1))
+        size, y = .2165 * 4579 * k, y0 + at * k
+        room = width('motto', c['motto'], small, -.012)
         r = ROUND + (0 if phone else 2)
-        body = (f'<g clip-path="url(#card)"><image href="{jpeg(im, 82)}" width="{w}" height="{h}"/>'
-                f'<path transform="translate({sx} {sy}) scale({sw / 4579:.5f})" fill-rule="evenodd" fill="{SCENE[theme]["sign"]}" d="{strokes}"/></g>'
-                f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{r - .5}" fill="none" stroke="{t["hair"]}"/>' + ''.join(words))
-        return svg(w, h, c['alt'], s, body, f'<clipPath id="card"><rect width="{w}" height="{h}" rx="{r}"/></clipPath>', 2 if phone else 1)
+        words = [s.text('big', x0 - .045 * size, y0 + base * k, c['name'], size, t['ink'], -.05),
+                 f'<rect x="{x0 - 7}" y="{y - gap * k * .8:.1f}" width="{room + 14:.1f}" height="{gap * k * 1.6:.1f}" fill="{t["bg"]}"/>',
+                 s.text('motto', x0, y + small * .34, c['motto'], small, t['ink'], -.012)]
+        does = 13 if phone else 15.5
+        words.append(s.text('body', 20 if phone else 26, h - (20 if phone else 25), c['what'], does, t['ink2'], -.008))
+        if not phone:
+            words += [s.text('ui', w - 26 - 42, h - 25, c['go'], 13.5, t['ink'], anchor='end'), arrow(w - 26, h - 29.5, t['ink'])]
+        body = (f'<g clip-path="url(#card)"><rect width="{w}" height="{h}" fill="{t["bg"]}"/>'
+                f'<g transform="translate({x0} {y0}) scale({k:.5f})" stroke-linejoin="round">{lines}<g fill="{t["ink"]}">{land}</g></g>{"".join(words)}</g>'
+                f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{r - .5}" fill="none" stroke="{t["hair"]}"/>')
+        defs = (f'<clipPath id="card"><rect width="{w}" height="{h}" rx="{r}"/></clipPath>'
+                f'<path id="sig" d="{strokes}"/><g id="land">{around}</g>')
+        return svg(w, h, c['alt'], s, body, defs, 2 if phone else 1)
     return make
+
+
+# ── the posters: one opens each section, and the last says hello ────────────
+def posters(sections, hello):
+    """The pictures in posters/ are drawn by the site's docs/design-ideas/code/posters, cut wide for this page."""
+    for s in [*sections, hello]:
+        for phone, w, h in ((False, W, 300 if s is hello else 280), (True, P_W, 200)):
+            twin = '-phone' if phone else ''
+            with open(f'posters/{s["poster"]}{twin}.webp', 'rb') as f:
+                im = 'data:image/webp;base64,' + base64.b64encode(f.read()).decode()
+            with open(f'assets/page/poster-{s["poster"]}{twin}.svg', 'w', encoding='utf-8') as f:
+                f.write(poster(im, w, h, s.get('title', ''), s.get('hot', ''), phone, s.get('alt', '')))
 
 
 # ── the cards' pictures ─────────────────────────────────────────────────────
@@ -160,16 +166,14 @@ def main():
     strokes = signature()
     save('page/header', header(p['header'], strokes))
     save('page/header-phone', header(p['header'], strokes, phone=True))
-    for s in p['sections']:
-        save(f'page/title-{slug(s["title"])}', heading(s['title'], s['hot']))
-        save(f'page/title-{slug(s["title"])}-phone', heading(s['title'], s['hot'], True))
+    posters(p['sections'], p['hello'])
     for i, l in enumerate(p['links']):
         save(f'page/link-{slug(l["label"])}', lambda theme, t: button(l['label'], t, main=i == 0))
     for kind in ('work', 'build'):
         cards([(f'page/{kind}-{slug(c["title"])}', c, photo(c)) for c in p[kind]])
 
     from open_source import PROJECTS, RANK
-    title = {s['id']: picture(f'page/title-{slug(s["title"])}', s['title']) for s in p['sections']}
+    title = {s['id']: still(f'page/poster-{s["poster"]}', s['title']) for s in p['sections']}
     say = lambda c: ': '.join(filter(None, [c['title'], c.get('role')])) + '. ' + c['line']
     show = lambda kind: rows([picture(f'page/{kind}-{slug(c["title"])}', say(c), c['href']) for c in p[kind]])
     links = '\n'.join(plain(f'page/link-{slug(l["label"])}', l['label'], l['href']) for l in p['links'])
@@ -179,6 +183,7 @@ def main():
         title['build'] + '\n<br/>\n' + show('build'),
         title['open'] + '\n<br/>\n' + rows([picture(f'open/{c["key"]}', f'{c["title"]}. {c["line"]}', c['href']) for c in PROJECTS]),
         plain('open/rank', RANK['alt'], RANK['href']),
+        still(f'page/poster-{p["hello"]["poster"]}', p['hello']['alt'], p['hello']['href']),
     ]
     with open(README, 'w', encoding='utf-8') as f:
         f.write('<!-- Written by page.py from profile.toml: change it there. -->\n')

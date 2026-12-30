@@ -130,17 +130,25 @@ def button(text, t, main=False, gap=0):
     return svg(w + gap, h, text, s, body)
 
 
-def heading(text, hot, phone_=False):
-    """A section's title, its one word in the accent, with the space above it."""
-    def make(theme, t):
-        s, size, y, w, h = Sheet(), *((25, 62, P_W, 74) if phone_ else (31, 68, W, 86))
-        out, x = [], 0
-        a, b = text.split(hot)
-        for part, fill in ((a, t['ink']), (hot, t['sage']), (b, t['ink'])):
-            out.append(s.text('title', x, y, part, size, fill, -.035))
-            x += width('title', part, size, -.035)
-        return svg(w, h, text, s, ''.join(out), scale=2 if phone_ else 1)
-    return make
+def poster(im, w, h, title='', hot='', phone_=False, label_=''):
+    """
+    A printed poster across the page, the section's title on its dark foot, as
+    the site opens each part. The same in both looks: it is a print. `im` is
+    the picture as a data address; the space around it is part of the drawing.
+    """
+    s, (size, x, y), over, under = Sheet(), ((32, 18, 20) if phone_ else (50, 26, 26)), 18 if phone_ else 30, 6 if phone_ else 10
+    r, out, at = ROUND + (0 if phone_ else 2), [], x
+    a, b = title.split(hot) if hot else ('', '')
+    for part, fill in ((a, '#f0f0ec'), (hot, '#cbcf97'), (b, '#f0f0ec')):
+        if part:
+            out.append(s.text('title', at, over + h - y, part, size, fill, -.04))
+            at += width('title', part, size, -.04)
+    foot = f'<rect y="{h * .42:g}" width="{w}" height="{h * .58:g}" fill="url(#foot)"/>' if title else ''
+    body = (f'<g transform="translate(0 {over})" clip-path="url(#card)"><image href="{im}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>{foot}</g>'
+            + ''.join(out))
+    defs = (f'<clipPath id="card"><rect width="{w}" height="{h}" rx="{r}"/></clipPath>'
+            '<linearGradient id="foot" x2="0" y2="1"><stop stop-color="#14150f" stop-opacity="0"/><stop offset="1" stop-color="#14150f" stop-opacity=".72"/></linearGradient>')
+    return svg(w, over + h + under, label_ or title, s, body, defs, 2 if phone_ else 1)
 
 
 # ── what README.md says to show them ────────────────────────────────────────
@@ -165,3 +173,10 @@ def plain(name, alt, href):
     """One size for every screen (the buttons)."""
     return (f'<a href="{href}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
             f'<img alt="{esc(alt)}" src="assets/{name}-light.svg"></picture></a>')
+
+
+def still(name, alt, href=None):
+    """The same in light and dark, with a phone twin."""
+    pic = (f'<picture><source media="(max-width: {PHONE_MAX}px)" srcset="assets/{name}-phone.svg">'
+           f'<img alt="{esc(alt)}" src="assets/{name}.svg"></picture>')
+    return f'<a href="{href}">{pic}</a>' if href else pic

@@ -17,7 +17,9 @@ JSON = os.path.join(HERE, 'fonts', 'outlines.json')
 CHARS = ''.join(map(chr, range(32, 127))) + '·’‘“”–—×°é…'
 CUTS = {
     'name':  ('bricolage-grotesque.woff2', dict(wght=700, opsz=60)),
+    'big':   ('bricolage-grotesque.woff2', dict(wght=560, opsz=96)),
     'title': ('bricolage-grotesque.woff2', dict(wght=650, opsz=36)),
+    'motto': ('bricolage-grotesque.woff2', dict(wght=560, opsz=18)),
     'head':  ('bricolage-grotesque.woff2', dict(wght=620, opsz=18)),
     'mid':   ('bricolage-grotesque.woff2', dict(wght=520, opsz=14)),
     'body':  ('bricolage-grotesque.woff2', dict(wght=400, opsz=14)),
@@ -124,7 +126,7 @@ class Sheet:
             c = c if c in f['glyphs'] else '?'
             adv, d = f['glyphs'][c]
             if d:
-                gid = f'{face[0]}{face[-1]}{ord(c):x}'
+                gid = f'{face}{ord(c):x}'
                 self.used[gid] = d
                 out.append(f'<use href="#{gid}" x="{cx:.0f}"/>')
             cx += adv + step + f['kern'].get(s[i:i + 2], 0)
