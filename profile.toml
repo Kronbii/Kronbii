@@ -383,46 +383,45 @@ fill = 0.88
 credit = "Render: Chronos"
 line = "Our lab and incubator turns founders’ ideas into working products. First, a sign-language glove."
 
-# The site's own first six, in its order.
+# The site's own first six, in its order, each with its poster there.
 [[page.build]]
 title = "Landmine robot"
 href = "https://ramikronbi.com/projects/landmine-detection-extraction-robot"
-photo = "cards/landmine-detection-extraction-robot-1280.webp"
-focus = [0.4, 0.7]
-focus_phone = [0.42, 0.7]
+photo = "vneo/projects/field-800.webp"
+focus = [0.38, 0.5]
 line = "Finds landmines and clears its own path, for a Lebanese Army initiative. I led all its software."
 
 [[page.build]]
 title = "See through a wall"
 href = "https://ramikronbi.com/projects/see-people-through-a-wall"
-photo = "cards/see-people-through-a-wall-walk-880.webp"
-focus = [0.5, 0.5]
+photo = "vneo/projects/wall-800.webp"
+focus = [0.47, 0.5]
 line = "Radar made from four Wi-Fi boards: it finds a person behind a wall. In simulation."
 
 [[page.build]]
 title = "Rotor-loss recovery"
 href = "https://ramikronbi.com/projects/quadrotor-rotor-fault-recovery"
-photo = "cards/rotor-recovery-880.webp"
-focus = [0.45, 0.5]
+photo = "vneo/projects/quad-800.webp"
+focus = [0.58, 0.5]
 line = "Notices a lost rotor in a fraction of a second, and keeps flying. In simulation."
 
 [[page.build]]
 title = "Smart interactive desk"
 href = "https://ramikronbi.com/projects/posture-aware-classroom-desk"
-photo = "cards/posture-aware-classroom-desk-640.webp"
-focus = [0.5, 0.5]
+photo = "vneo/projects/desk-800.webp"
+focus = [0.54, 0.5]
 line = "Sees how you sit, and adjusts its own height and tilt."
 
 [[page.build]]
 title = "Autonomous race car"
 href = "https://ramikronbi.com/projects/brainiacs-autonomous-race-car"
-photo = "cards/brainiacs-autonomous-race-car-880.webp"
-focus = [0.5, 0.62]
+photo = "vneo/projects/car-800.webp"
+focus = [0.5, 0.5]
 line = "Reads the course’s traffic signs and steers itself. Built from scratch in 20 days."
 
 [[page.build]]
 title = "Thermal super-resolution"
 href = "https://ramikronbi.com/projects/thermal-super-resolution"
-photo = "cards/thermal-night-drive-880.webp"
+photo = "vneo/projects/thermal-800.webp"
 focus = [0.4, 0.5]
 line = "Makes thermal images sharper, fast enough to run beside the sensor."
